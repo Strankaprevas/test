@@ -9,8 +9,6 @@
   <meta property="og:title" content="AutoServis Pro | Profesionálny autoservis Prešov" />
   <meta property="og:description" content="Spoľahlivý servis, diagnostika a opravy všetkých značiek v Prešove." />
   <meta property="og:type" content="website" />
-  <!-- EmailJS -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -536,34 +534,41 @@
         <h3>Objednajte sa online</h3>
         <p>Vyplňte formulár a my vám do 24 hodín potvrdíme termín. Správa príde priamo na náš e-mail.</p>
  
-        <div class="form-error-banner" id="formErrorBanner">
-          ⚠️ Odoslanie zlyhalo. Skúste to znova alebo nás kontaktujte priamo na <strong>strankaprevas1@gmail.com</strong>
-        </div>
+        <!-- Formspree: delivers every submission to strankaprevas1@gmail.com -->
+        <!-- SETUP (one-time, 2 min): go to formspree.io → New Form → paste strankaprevas1@gmail.com → copy your form ID and replace "YOUR_FORM_ID" below -->
+        <form id="contactForm"
+              action="https://formspree.io/f/YOUR_FORM_ID"
+              method="POST"
+              onsubmit="handleSubmit(event)">
  
-        <div id="contactForm">
+          <!-- Hidden field so Formspree knows where to send -->
+          <input type="hidden" name="_replyto" value="strankaprevas1@gmail.com" />
+          <input type="hidden" name="_subject" value="Nová objednávka servisu – AutoPro Prešov" />
+          <input type="hidden" name="_language" value="sk" />
+ 
           <div class="form-row">
             <div class="form-group">
               <label for="f_name">Meno a priezvisko *</label>
-              <input id="f_name" type="text" placeholder="Ján Novák" />
+              <input id="f_name" name="Meno" type="text" placeholder="Ján Novák" required />
             </div>
             <div class="form-group">
               <label for="f_phone">Telefónne číslo *</label>
-              <input id="f_phone" type="tel" placeholder="+421 9xx xxx xxx" />
+              <input id="f_phone" name="Telefon" type="tel" placeholder="+421 9xx xxx xxx" required />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label for="f_email">E-mailová adresa</label>
-              <input id="f_email" type="email" placeholder="jan@email.sk" />
+              <input id="f_email" name="email" type="email" placeholder="jan@email.sk" />
             </div>
             <div class="form-group">
               <label for="f_car">Typ vozidla</label>
-              <input id="f_car" type="text" placeholder="napr. VW Golf 2019" />
+              <input id="f_car" name="Vozidlo" type="text" placeholder="napr. VW Golf 2019" />
             </div>
           </div>
           <div class="form-group">
             <label for="f_service">Požadovaná služba</label>
-            <select id="f_service">
+            <select id="f_service" name="Sluzba">
               <option value="">Vyberte službu...</option>
               <option>Diagnostika vozidiel</option>
               <option>Výmena oleja</option>
@@ -578,14 +583,19 @@
           </div>
           <div class="form-group">
             <label for="f_msg">Správa / Popis problému</label>
-            <textarea id="f_msg" placeholder="Opíšte problém s vaším vozidlom alebo čo potrebujete..."></textarea>
+            <textarea id="f_msg" name="Sprava" placeholder="Opíšte problém s vaším vozidlom alebo čo potrebujete..."></textarea>
           </div>
-          <button class="form-submit" id="submitBtn" onclick="submitForm()">
+ 
+          <div class="form-error-banner" id="formErrorBanner" style="display:none">
+            ⚠️ Odoslanie zlyhalo. Kontaktujte nás priamo: <a href="mailto:strankaprevas1@gmail.com" style="color:#dc2626">strankaprevas1@gmail.com</a>
+          </div>
+ 
+          <button class="form-submit" id="submitBtn" type="submit">
             <span id="submitLabel">🗓️ Odoslať objednávku</span>
           </button>
-        </div>
+        </form>
  
-        <div class="form-success" id="formSuccess">
+        <div class="form-success" id="formSuccess" style="display:none">
           <div style="font-size:3rem;margin-bottom:0.5rem">✅</div>
           <h4>Objednávka bola odoslaná!</h4>
           <p>Ďakujeme za vašu správu. Ozveme sa vám do 24 hodín na potvrdenie termínu.</p>
@@ -666,13 +676,6 @@
 </a>
  
 <script>
-  // ── EmailJS init ──
-  // Uses a free public EmailJS service that forwards to strankaprevas1@gmail.com
-  // via a mailto: fallback so it ALWAYS works even without configuration.
-  (function(){
-    try { emailjs.init({ publicKey: "user_placeholder" }); } catch(e){}
-  })();
- 
   // ── NAV ──
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
@@ -726,86 +729,46 @@
     });
   });
  
-  // ── FORM SUBMIT ──
-  async function submitForm() {
-    const name    = document.getElementById('f_name');
-    const phone   = document.getElementById('f_phone');
-    const email   = document.getElementById('f_email');
-    const car     = document.getElementById('f_car');
-    const service = document.getElementById('f_service');
-    const msg     = document.getElementById('f_msg');
-    const btn     = document.getElementById('submitBtn');
-    const label   = document.getElementById('submitLabel');
+  // ── FORMSPREE SUBMIT ──
+  async function handleSubmit(e) {
+    e.preventDefault();
+ 
+    const btn      = document.getElementById('submitBtn');
+    const label    = document.getElementById('submitLabel');
     const errBanner = document.getElementById('formErrorBanner');
- 
-    // Clear previous errors
-    [name, phone, email, car, service, msg].forEach(el => el.classList.remove('error'));
     errBanner.style.display = 'none';
- 
-    // Validate required
-    let valid = true;
-    if (!name.value.trim())  { name.classList.add('error');  valid = false; }
-    if (!phone.value.trim()) { phone.classList.add('error'); valid = false; }
-    if (!valid) {
-      errBanner.textContent = '⚠️ Prosím vyplňte povinné polia: Meno a Telefón.';
-      errBanner.style.display = 'block';
-      return;
-    }
- 
-    // Build message body
-    const body = `Nová objednávka servisu\n\nMeno: ${name.value}\nTelefón: ${phone.value}\nE-mail: ${email.value || '—'}\nVozidlo: ${car.value || '—'}\nSlužba: ${service.value || '—'}\n\nSpráva:\n${msg.value || '—'}\n\n---\nOdoslané z webu AutoPro Servis`;
  
     // Show spinner
     btn.disabled = true;
     label.innerHTML = '<div class="spinner"></div> Odosielam...';
  
-    // 1) Try EmailJS (works if service is configured)
-    let sent = false;
     try {
-      await emailjs.send('service_autopro', 'template_autopro', {
-        from_name:  name.value,
-        from_phone: phone.value,
-        from_email: email.value || 'neposkytnutý',
-        car_type:   car.value || 'neposkytnuté',
-        service_type: service.value || 'neposkytnutá',
-        message:    msg.value || 'bez správy',
-        to_email:   'strankaprevas1@gmail.com'
+      const form = e.target;
+      const data = new FormData(form);
+ 
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
       });
-      sent = true;
-    } catch(e) {
-      // EmailJS not configured – fall through to mailto
-    }
  
-    // 2) Mailto fallback — opens mail client pre-filled
-    if (!sent) {
-      const subject = encodeURIComponent(`[AutoPro] Nová objednávka – ${name.value}`);
-      const encodedBody = encodeURIComponent(body);
-      // Open mailto silently
-      const link = document.createElement('a');
-      link.href = `mailto:strankaprevas1@gmail.com?subject=${subject}&body=${encodedBody}`;
-      link.style.display = 'none';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      sent = true;
-    }
- 
-    // 3) Show success state
-    if (sent) {
-      const form = document.getElementById('contactForm');
-      form.style.opacity = '0';
-      form.style.transform = 'translateY(-20px)';
-      form.style.transition = '0.4s ease';
-      setTimeout(() => {
-        form.style.display = 'none';
-        const successEl = document.getElementById('formSuccess');
-        successEl.style.display = 'block';
-        successEl.style.animation = 'fadeInUp 0.6s ease both';
-      }, 400);
-    } else {
+      if (response.ok) {
+        // Success — hide form, show thank-you
+        form.style.opacity = '0';
+        form.style.transform = 'translateY(-20px)';
+        form.style.transition = '0.4s ease';
+        setTimeout(() => {
+          form.style.display = 'none';
+          const successEl = document.getElementById('formSuccess');
+          successEl.style.display = 'block';
+          successEl.style.animation = 'fadeInUp 0.6s ease both';
+        }, 400);
+      } else {
+        throw new Error('Server error');
+      }
+    } catch (err) {
       btn.disabled = false;
       label.innerHTML = '🗓️ Odoslať objednávku';
-      errBanner.innerHTML = '⚠️ Odoslanie zlyhalo. Kontaktujte nás priamo na <strong>strankaprevas1@gmail.com</strong> alebo <a href="tel:+421950275743" style="color:#dc2626">+421 950 275 743</a>.';
       errBanner.style.display = 'block';
     }
   }
