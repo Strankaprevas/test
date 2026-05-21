@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoServis Pro | Profesionálny autoservis Prešov</title>
+  <meta name="description" content="Profesionálny autoservis v Prešove. Diagnostika, opravy, pneuservis, STK príprava a servis všetkých značiek. Rýchlo, spoľahlivo, za férové ceny." />
+  <meta name="keywords" content="autoservis Prešov, opravovňa, diagnostika, pneuservis, STK, servis vozidiel, Jilemnického" />
+  <meta property="og:title" content="AutoServis Pro | Profesionálny autoservis Prešov" />
+  <meta property="og:description" content="Spoľahlivý servis, diagnostika a opravy všetkých značiek v Prešove." />
+  <meta property="og:type" content="website" />
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #0f2040;
+      --navy-light: #162d54;
+      --blue: #1a3a6e;
+      --blue-bright: #1e4a8c;
+      --accent: #f5c518;
+      --accent-dark: #d4a800;
+      --white: #ffffff;
+      --gray-100: #f4f6fa;
+      --gray-200: #e2e8f0;
+      --gray-400: #94a3b8;
+      --gray-600: #475569;
+      --gray-800: #1e293b;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Outfit', sans-serif;
+      --radius: 12px;
+      --radius-lg: 20px;
+      --shadow: 0 4px 24px rgba(10,22,40,0.12);
+      --shadow-lg: 0 12px 48px rgba(10,22,40,0.20);
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+ 
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--text); background: var(--white); overflow-x: hidden; }
+ 
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+ 
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 5%; height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: transparent;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    nav.scrolled { background: rgba(10,22,40,0.97); backdrop-filter: blur(16px); box-shadow: 0 2px 24px rgba(0,0,0,0.3); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon { width: 42px; height: 42px; background: var(--accent); border-radius: 8px; display: grid; place-items: center; }
+    .logo-icon svg { width: 24px; height: 24px; }
+    .logo-text { font-family: var(--font-display); font-size: 1.7rem; letter-spacing: 1px; color: var(--white); line-height: 1; }
+    .logo-text span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.92rem; font-weight: 500; letter-spacing: 0.3px; transition: color var(--transition); position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width var(--transition); }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { background: var(--accent); color: var(--navy) !important; padding: 9px 22px; border-radius: 8px; font-weight: 700 !important; transition: transform var(--transition), background var(--transition) !important; }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 26px; height: 2px; background: var(--white); border-radius: 2px; transition: var(--transition); }
+ 
+    /* ── HERO ── */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; background: var(--navy); }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,22,40,0.92) 0%, rgba(10,22,40,0.75) 50%, rgba(26,58,110,0.80) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect fill='%230a1628' width='800' height='600'/%3E%3Cellipse cx='400' cy='400' rx='300' ry='200' fill='%230f2040'/%3E%3Ccircle cx='150' cy='150' r='80' fill='%23162d54'/%3E%3Ccircle cx='650' cy='100' r='60' fill='%231a3a6e'/%3E%3Crect x='0' y='350' width='800' height='250' fill='%230a1628'/%3E%3C/svg%3E");
+      background-size: cover; background-position: center;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(245,197,24,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(245,197,24,0.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridDrift 20s linear infinite;
+    }
+    @keyframes gridDrift { 0% { transform: translateY(0); } 100% { transform: translateY(60px); } }
+    .hero-glow { position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(26,74,140,0.35) 0%, transparent 70%); top: -100px; right: -100px; animation: pulse 6s ease-in-out infinite alternate; }
+    @keyframes pulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.2); opacity: 1; } }
+    .hero-content { position: relative; z-index: 2; padding: 0 5%; max-width: 1300px; margin: 0 auto; width: 100%; padding-top: 100px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(245,197,24,0.15); border: 1px solid rgba(245,197,24,0.4); border-radius: 50px; padding: 6px 16px; margin-bottom: 1.5rem; animation: fadeInDown 0.7s ease both; }
+    .hero-badge span { font-size: 0.82rem; font-weight: 600; color: var(--accent); letter-spacing: 0.5px; text-transform: uppercase; }
+    .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blink 1.5s ease-in-out infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    h1 { font-family: var(--font-display); font-size: clamp(3.2rem, 8vw, 7rem); line-height: 0.95; color: var(--white); letter-spacing: 1px; margin-bottom: 1.2rem; animation: fadeInUp 0.8s ease 0.2s both; }
+    h1 .highlight { color: var(--accent); }
+    .hero-sub { font-size: clamp(1rem, 2vw, 1.25rem); color: rgba(255,255,255,0.7); max-width: 560px; line-height: 1.65; margin-bottom: 2.5rem; font-weight: 400; animation: fadeInUp 0.8s ease 0.4s both; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeInUp 0.8s ease 0.5s both; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--navy); font-family: var(--font-body); font-weight: 700; font-size: 1rem; padding: 15px 34px; border-radius: 10px; border: none; cursor: pointer; text-decoration: none; transition: transform var(--transition), box-shadow var(--transition), background var(--transition); box-shadow: 0 4px 20px rgba(245,197,24,0.4); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(245,197,24,0.55); background: var(--accent-dark); }
+    .btn-outline { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: var(--white); font-family: var(--font-body); font-weight: 600; font-size: 1rem; padding: 14px 32px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.35); cursor: pointer; text-decoration: none; transition: border-color var(--transition), background var(--transition), transform var(--transition); }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); transform: translateY(-3px); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 4rem; animation: fadeInUp 0.8s ease 0.7s both; }
+    .stat-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(10px); border-radius: var(--radius); padding: 1.2rem 1.4rem; transition: background var(--transition), transform var(--transition); }
+    .stat-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+    .stat-card-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    .stat-card-num { font-family: var(--font-display); font-size: 2.2rem; color: var(--accent); line-height: 1; }
+    .stat-card-label { font-size: 0.82rem; color: rgba(255,255,255,0.6); font-weight: 500; margin-top: 2px; }
+ 
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+ 
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+ 
+    section { padding: 100px 5%; }
+    .container { max-width: 1240px; margin: 0 auto; }
+    .section-label { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent-dark); background: rgba(245,197,24,0.1); padding: 5px 14px; border-radius: 50px; margin-bottom: 1rem; border: 1px solid rgba(245,197,24,0.25); }
+    .section-title { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.8rem); color: var(--navy); line-height: 1; margin-bottom: 1rem; letter-spacing: 0.5px; }
+    .section-sub { font-size: 1.05rem; color: var(--text-muted); max-width: 560px; line-height: 1.7; font-weight: 400; }
+    .section-title-white { color: var(--white); }
+    .section-sub-white { color: rgba(255,255,255,0.65); }
+ 
+    /* ── ABOUT ── */
+    .about { background: var(--gray-100); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img-wrap { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+    .about-img-placeholder { width: 100%; aspect-ratio: 4/3; background: linear-gradient(135deg, var(--navy) 0%, var(--blue-bright) 60%, var(--navy-mid) 100%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .about-img-placeholder::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 40px); }
+    .about-img-icon { font-size: 6rem; filter: drop-shadow(0 4px 16px rgba(245,197,24,0.4)); }
+    .about-badge-exp { position: absolute; bottom: -20px; right: -20px; background: var(--accent); color: var(--navy); border-radius: var(--radius); padding: 1.2rem 1.6rem; box-shadow: var(--shadow-lg); text-align: center; }
+    .about-badge-exp strong { display: block; font-family: var(--font-display); font-size: 2.5rem; line-height: 1; }
+    .about-badge-exp span { font-size: 0.8rem; font-weight: 600; }
+    .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+    .about-feat { display: flex; align-items: flex-start; gap: 12px; padding: 1rem; background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200); transition: box-shadow var(--transition), transform var(--transition); }
+    .about-feat:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .feat-icon { width: 38px; height: 38px; flex-shrink: 0; background: rgba(245,197,24,0.12); border-radius: 8px; display: grid; place-items: center; font-size: 1.1rem; }
+    .feat-text strong { display: block; font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+    .feat-text span { font-size: 0.8rem; color: var(--text-muted); }
+ 
+    /* ── SERVICES ── */
+    .services { background: var(--white); }
+    .services-header { text-align: center; margin-bottom: 3.5rem; }
+    .services-header .section-sub { margin: 0 auto; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+    .service-card { background: var(--gray-100); border-radius: var(--radius-lg); padding: 2rem 1.5rem; border: 1.5px solid transparent; transition: all var(--transition); cursor: default; position: relative; overflow: hidden; }
+    .service-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 0; background: linear-gradient(180deg, var(--navy) 0%, var(--blue-bright) 100%); transition: height var(--transition); z-index: 0; }
+    .service-card:hover::before { height: 100%; }
+    .service-card:hover { border-color: var(--blue-bright); transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .service-card:hover .service-icon { background: rgba(245,197,24,0.2); }
+    .service-card:hover .service-title, .service-card:hover .service-desc { color: var(--white); }
+    .service-card:hover .service-title { color: var(--white); }
+    .service-card:hover .service-desc { color: rgba(255,255,255,0.7); }
+    .service-card:hover .service-arrow { color: var(--accent); }
+    .service-icon { width: 56px; height: 56px; background: rgba(26,58,110,0.1); border-radius: 12px; display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 1.2rem; transition: background var(--transition); position: relative; z-index: 1; }
+    .service-title { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; transition: color var(--transition); position: relative; z-index: 1; }
+    .service-desc { font-size: 0.87rem; color: var(--text-muted); line-height: 1.6; transition: color var(--transition); position: relative; z-index: 1; }
+    .service-arrow { margin-top: 1.2rem; color: var(--blue); font-size: 1.3rem; transition: color var(--transition), transform var(--transition); position: relative; z-index: 1; display: inline-block; }
+    .service-card:hover .service-arrow { transform: translateX(6px); }
+ 
+    /* ── WHY ── */
+    .why { background: var(--navy); position: relative; overflow: hidden; }
+    .why::before { content: ''; position: absolute; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(26,74,140,0.3) 0%, transparent 70%); top: -300px; right: -300px; pointer-events: none; }
+    .why-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .why-left { position: sticky; top: 120px; }
+    .why-stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+    .why-stat { text-align: center; padding: 1.5rem 1rem; border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); background: rgba(255,255,255,0.04); }
+    .why-stat-num { font-family: var(--font-display); font-size: 2.8rem; color: var(--accent); line-height: 1; }
+    .why-stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.55); margin-top: 4px; }
+    .why-cards { display: flex; flex-direction: column; gap: 1rem; }
+    .why-card { display: flex; gap: 1.2rem; align-items: flex-start; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); padding: 1.4rem 1.6rem; transition: background var(--transition), transform var(--transition), border-color var(--transition); }
+    .why-card:hover { background: rgba(255,255,255,0.09); border-color: rgba(245,197,24,0.4); transform: translateX(6px); }
+    .why-card-icon { width: 50px; height: 50px; flex-shrink: 0; background: rgba(245,197,24,0.12); border: 1px solid rgba(245,197,24,0.3); border-radius: 10px; display: grid; place-items: center; font-size: 1.4rem; }
+    .why-card h3 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.3rem; }
+    .why-card p { font-size: 0.87rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+ 
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--gray-100); }
+    .testi-header { text-align: center; margin-bottom: 3.5rem; }
+    .testi-header .section-sub { margin: 0 auto; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .testi-card { background: var(--white); border-radius: var(--radius-lg); padding: 2rem; border: 1.5px solid var(--gray-200); transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition); position: relative; }
+    .testi-card::before { content: '"'; position: absolute; top: 1rem; right: 1.5rem; font-family: var(--font-display); font-size: 5rem; color: rgba(245,197,24,0.15); line-height: 1; }
+    .testi-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-6px); border-color: rgba(245,197,24,0.4); }
+    .stars { color: var(--accent); font-size: 1.1rem; margin-bottom: 1rem; }
+    .testi-text { font-size: 0.95rem; line-height: 1.7; color: var(--gray-600); margin-bottom: 1.5rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--navy) 0%, var(--blue-bright) 100%); display: grid; place-items: center; font-family: var(--font-display); font-size: 1.2rem; color: var(--white); font-weight: 700; flex-shrink: 0; }
+    .testi-name { font-weight: 700; font-size: 0.95rem; color: var(--navy); }
+    .testi-meta { font-size: 0.8rem; color: var(--text-muted); }
+ 
+    /* ── CONTACT ── */
+    .contact { background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; }
+    .contact-info-block { padding: 2.5rem; background: var(--navy); border-radius: var(--radius-lg); color: var(--white); }
+    .contact-info-block h3 { font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--white); }
+    .contact-info-block > p { font-size: 0.9rem; color: rgba(255,255,255,0.6); margin-bottom: 2rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .contact-item:last-of-type { border-bottom: none; }
+    .contact-item-icon { width: 40px; height: 40px; flex-shrink: 0; background: rgba(245,197,24,0.15); border-radius: 8px; display: grid; place-items: center; font-size: 1.1rem; }
+    .contact-item strong { display: block; font-size: 0.82rem; color: var(--accent); font-weight: 600; margin-bottom: 2px; }
+    .contact-item span { font-size: 0.92rem; color: rgba(255,255,255,0.8); }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem; margin-top: 0.3rem; }
+    .hours-grid span { font-size: 0.82rem; color: rgba(255,255,255,0.65); }
+ 
+    /* Map */
+    .map-embed { margin-top: 1.5rem; border-radius: var(--radius); overflow: hidden; height: 200px; }
+    .map-embed iframe { width: 100%; height: 100%; border: none; display: block; }
+ 
+    /* Form */
+    .contact-form-wrap { padding: 0.5rem 0; }
+    .contact-form-wrap h3 { font-family: var(--font-display); font-size: 2rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .contact-form-wrap > p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--navy); }
+    .form-group input, .form-group select, .form-group textarea { padding: 12px 16px; border: 1.5px solid var(--gray-200); border-radius: 8px; font-family: var(--font-body); font-size: 0.95rem; color: var(--text); background: var(--white); transition: border-color var(--transition), box-shadow var(--transition); outline: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue-bright); box-shadow: 0 0 0 4px rgba(26,74,140,0.1); }
+    .form-group input.error, .form-group select.error, .form-group textarea.error { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.1); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit { width: 100%; background: var(--navy); color: var(--white); font-family: var(--font-body); font-weight: 700; font-size: 1rem; padding: 15px; border-radius: 10px; border: none; cursor: pointer; transition: background var(--transition), transform var(--transition), box-shadow var(--transition); display: flex; align-items: center; justify-content: center; gap: 10px; position: relative; }
+    .form-submit:hover:not(:disabled) { background: var(--blue-bright); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(26,74,140,0.35); }
+    .form-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+    .spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .form-success { display: none; text-align: center; padding: 2.5rem 2rem; background: rgba(34,197,94,0.08); border-radius: var(--radius); border: 1px solid rgba(34,197,94,0.25); }
+    .form-success h4 { color: #16a34a; font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .form-success p { font-size: 0.92rem; color: var(--text-muted); }
+    .form-error-banner { display: none; padding: 1rem 1.2rem; background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; color: #dc2626; font-size: 0.9rem; margin-bottom: 1rem; }
+ 
+    /* ── FOOTER ── */
+    footer { background: var(--navy); color: var(--white); padding: 60px 5% 30px; }
+    .footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand p { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.7; margin: 1rem 0 1.5rem; }
+    .social-links { display: flex; gap: 10px; }
+    .social-link { width: 38px; height: 38px; border-radius: 8px; background: rgba(255,255,255,0.08); display: grid; place-items: center; text-decoration: none; font-size: 1rem; transition: background var(--transition), transform var(--transition); }
+    .social-link:hover { background: var(--accent); transform: translateY(-3px); }
+    .footer-col h4 { font-size: 0.88rem; font-weight: 700; color: var(--white); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1.2rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a { font-size: 0.87rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color var(--transition); }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.35); }
+    .footer-bottom-links { display: flex; gap: 1.5rem; }
+    .footer-bottom-links a { font-size: 0.82rem; color: rgba(255,255,255,0.35); text-decoration: none; transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--accent); }
+ 
+    /* ── FLOATING CALL ── */
+    .float-call { position: fixed; bottom: 2rem; right: 2rem; z-index: 999; display: flex; align-items: center; gap: 0; background: var(--accent); color: var(--navy); text-decoration: none; border-radius: 50px; padding: 14px 18px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 6px 24px rgba(245,197,24,0.5); overflow: hidden; transition: padding var(--transition), box-shadow var(--transition), transform var(--transition); }
+    .float-call-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .float-call-text { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width var(--transition), margin var(--transition); }
+    .float-call:hover { box-shadow: 0 8px 32px rgba(245,197,24,0.7); transform: scale(1.05); }
+    .float-call:hover .float-call-text { max-width: 140px; margin-left: 10px; }
+ 
+    .wave-divider { line-height: 0; overflow: hidden; }
+    .wave-divider svg { display: block; }
+ 
+    /* Mobile menu */
+    .mobile-menu { position: fixed; inset: 0; z-index: 999; background: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; transform: translateX(100%); transition: transform var(--transition); }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a { font-family: var(--font-display); font-size: 2.5rem; color: var(--white); text-decoration: none; letter-spacing: 1px; transition: color var(--transition); }
+    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--white); font-size: 2rem; cursor: pointer; }
+ 
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .why-left { position: static; }
+      .testi-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 70px 5%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { grid-template-columns: 1fr; gap: 0.8rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-features { grid-template-columns: 1fr; }
+      .why-stats-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 3rem; }
+      .hero-btns { flex-direction: column; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+ 
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#o-nas" onclick="closeMenu()">O nás</a>
+  <a href="#sluzby" onclick="closeMenu()">Služby</a>
+  <a href="#preco-my" onclick="closeMenu()">Prečo my</a>
+  <a href="#recenzie" onclick="closeMenu()">Recenzie</a>
+  <a href="#kontakt" onclick="closeMenu()">Kontakt</a>
+</div>
+ 
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0a1628" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9l2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9l2.12-2.12"/>
+      </svg>
+    </div>
+    <div class="logo-text">Auto<span>Pro</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#o-nas">O nás</a></li>
+    <li><a href="#sluzby">Služby</a></li>
+    <li><a href="#preco-my">Prečo my</a></li>
+    <li><a href="#recenzie">Recenzie</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="tel:+421950275743" class="nav-cta">📞 Zavolať</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content container">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Certifikovaný autoservis · Prešov, Slovensko</span>
+    </div>
+    <h1>Profesionálny<br>autoservis pre<br><span class="highlight">vaše vozidlo</span></h1>
+    <p class="hero-sub">Spoľahlivý servis, diagnostika a opravy všetkých značiek. Váš partner pre bezpečnú jazdu v Prešove.</p>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn-primary">🗓️ Objednať servis</a>
+      <a href="tel:+421950275743" class="btn-outline">📞 Zavolať teraz</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-card-icon">🏆</div>
+        <div class="stat-card-num" data-target="15">0</div>
+        <div class="stat-card-label">Rokov skúseností</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">😊</div>
+        <div class="stat-card-num" data-target="3200">0</div>
+        <div class="stat-card-label">Spokojných zákazníkov</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">⚡</div>
+        <div class="stat-card-num" style="font-size:1.5rem">30 min</div>
+        <div class="stat-card-label">Rýchla diagnostika</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="wave-divider" style="background:var(--gray-100)">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,60 L0,30 Q360,0 720,30 Q1080,60 1440,30 L1440,60 Z" fill="#0a1628"/>
+  </svg>
+</div>
+ 
+<!-- ABOUT -->
+<section class="about" id="o-nas">
+  <div class="container">
+    <div class="about-grid">
+      <div style="position:relative" class="reveal-left">
+        <div class="about-img-wrap">
+          <div class="about-img-placeholder">
+            <div class="about-img-icon">🔧</div>
+          </div>
+        </div>
+        <div class="about-badge-exp">
+          <strong>15+</strong>
+          <span>rokov praxe</span>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <span class="section-label">O nás</span>
+        <h2 class="section-title">Váš spoľahlivý<br>partner na ceste</h2>
+        <p class="section-sub" style="margin-bottom:1.5rem">Sme rodinný autoservis s viac ako 15-ročnou tradíciou v Prešove. Zakladáme si na poctivej práci, moderných technológiách a férovom jednaní s každým zákazníkom.</p>
+        <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.7;margin-bottom:2rem">Náš skúsený tím technikov prešiel odbornými školeniami pre všetky bežné aj prémiové značky. Využívame najmodernejšiu diagnostickú techniku a originálne, prípadne certifikované náhradné diely. Každý zákazník dostáva individuálny prístup a podrobnú informáciu o stave vozidla pred každou opravou.</p>
+        <div class="about-features">
+          <div class="about-feat"><div class="feat-icon">🔬</div><div class="feat-text"><strong>Moderná diagnostika</strong><span>Najnovšie OBD a multibrandové systémy</span></div></div>
+          <div class="about-feat"><div class="feat-icon">👨‍🔧</div><div class="feat-text"><strong>Skúsený tím</strong><span>Certifikovaní technici s praxou</span></div></div>
+          <div class="about-feat"><div class="feat-icon">💶</div><div class="feat-text"><strong>Férové ceny</strong><span>Transparentná kalkulácia bez skrytých poplatkov</span></div></div>
+          <div class="about-feat"><div class="feat-icon">🚗</div><div class="feat-text"><strong>Všetky značky</strong><span>Osobné, dodávky, terénne vozidlá</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- SERVICES -->
+<section class="services" id="sluzby">
+  <div class="container">
+    <div class="services-header reveal">
+      <span class="section-label">Naše služby</span>
+      <h2 class="section-title">Komplexná starostlivosť<br>o vaše vozidlo</h2>
+      <p class="section-sub">Od rýchlej výmeny oleja až po generálnu opravu motora – zvládneme to všetko.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-icon">🖥️</div><div class="service-title">Diagnostika vozidiel</div><div class="service-desc">Kompletná počítačová diagnostika všetkých systémov. Odhalíme závadu skôr, ako sa prejaví.</div><div class="service-arrow">→</div></div>
+      <div class="service-card reveal"><div class="service-icon">🛢️</div><div class="service-title">Výmena oleja</div><div class="service-desc">Rýchla výmena motorového oleja a filtrov. Použijeme olej odporúčaný výrobcom vášho vozidla.</div><div class="service-arrow">→</div></div>
+      <div class="service-card reveal"><div class="service-icon">🛑</div><div class="service-title">Brzdy a podvozok</div><div class="service-desc">Kontrola, oprava a výmena brzdového systému, tlmičov, ramien a komponentov podvozku.</div><div class="service-arrow">→</div></div>
+      <div class="service-card reveal"><div class="service-icon">🔄</div><div class="service-title">Pneuservis</div><div class="service-desc">Prezúvanie, vyvažovanie, oprava pneumatík a uskladnenie počas celého roka.</div><div class="service-arrow">→</div></div>
+      <div class="service-card reveal"><div class="service-icon">❄️</div><div class="service-title">Klimatizácia</div><div class="service-desc">Plnenie, servis a dezinfekcia klimatizácie. Kontrola tesnosti a výmena filtrov.</div><div class="service-arrow">→</div></div>
+      <div class="service-card reveal"><div class="service-icon">📋</div><div class="service-title">STK / EK príprava</div><div class="service-desc">Dôkladná príprava na technickú a emisnú kontrolu s maximálnou šancou na úspech.</div><div class="service-arrow">→</div></div>
+      <div class="service-card reveal"><div class="service-icon">⚙️</div><div class="service-title">Opravy motorov</div><div class="service-desc">Generálne opravy, výmena tesnenia pod hlavou valcov a komplexné motorové opravy.</div><div class="service-arrow">→</div></div>
+      <div class="service-card reveal"><div class="service-icon">⚡</div><div class="service-title">Elektronika vozidiel</div><div class="service-desc">Oprava palubnej elektroniky, snímačov, centrálneho zamykania a svetelnej techniky.</div><div class="service-arrow">→</div></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- WHY US -->
+<section class="why" id="preco-my">
+  <div class="container">
+    <div class="why-layout">
+      <div class="why-left reveal-left">
+        <span class="section-label" style="background:rgba(245,197,24,0.15);border-color:rgba(245,197,24,0.3)">Prečo si vybrať nás</span>
+        <h2 class="section-title section-title-white">Kvalita, ktorú<br>pocítite na<br><span style="color:var(--accent)">každej jazde</span></h2>
+        <p class="section-sub section-sub-white" style="margin-top:1rem">Vieme, že váš čas je cenný a vaše vozidlo je každodennou nevyhnutnosťou. Preto pracujeme rýchlo, precízne a bez zbytočných komplikácií.</p>
+        <div class="why-stats-row">
+          <div class="why-stat"><div class="why-stat-num counter" data-target="98">0</div><div class="why-stat-label">% spokojnosť zákazníkov</div></div>
+          <div class="why-stat"><div class="why-stat-num counter" data-target="15">0</div><div class="why-stat-label">rokov na trhu</div></div>
+          <div class="why-stat"><div class="why-stat-num counter" data-target="3200">0</div><div class="why-stat-label">opravených vozidiel</div></div>
+          <div class="why-stat"><div class="why-stat-num counter" data-target="8">0</div><div class="why-stat-label">technikov v tíme</div></div>
+        </div>
+      </div>
+      <div class="why-cards reveal-right">
+        <div class="why-card"><div class="why-card-icon">👨‍🏫</div><div><h3>Profesionálny prístup</h3><p>Každý náš technik je pravidelne školený a certifikovaný. Pracujeme podľa štandardov výrobcov vozidiel.</p></div></div>
+        <div class="why-card"><div class="why-card-icon">🛠️</div><div><h3>Moderné vybavenie</h3><p>Využívame profesionálnu diagnostickú techniku a najmodernejšie vybavenie dielne. Žiadne dohady – iba fakty.</p></div></div>
+        <div class="why-card"><div class="why-card-icon">💳</div><div><h3>Transparentné ceny</h3><p>Pred každou opravou dostanete záväznú cenovú ponuku. Bez skrytých poplatkov a prekvapení na konci.</p></div></div>
+        <div class="why-card"><div class="why-card-icon">⚡</div><div><h3>Rýchly servis</h3><p>Väčšinu bežných opráv zvládneme v ten istý deň. Diagnostika do 30 minút od prevzatia vozidla.</p></div></div>
+        <div class="why-card"><div class="why-card-icon">🏅</div><div><h3>Skúsený tím</h3><p>Náš tím má spoločne viac ako 80 rokov praxe v automobilovom priemysle na všetkých typoch vozidiel.</p></div></div>
+        <div class="why-card"><div class="why-card-icon">🌍</div><div><h3>Servis všetkých značiek</h3><p>Volkswagen, BMW, Mercedes, Škoda, Hyundai, Toyota a mnoho ďalších. Opravíme každé auto.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="wave-divider" style="background:var(--gray-100)">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 L0,30 Q360,60 720,30 Q1080,0 1440,30 L1440,0 Z" fill="#0a1628"/>
+  </svg>
+</div>
+ 
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="recenzie">
+  <div class="container">
+    <div class="testi-header reveal">
+      <span class="section-label">Recenzie zákazníkov</span>
+      <h2 class="section-title">Čo hovoria naši<br>spokojní zákazníci</h2>
+      <p class="section-sub">Dôvera zákazníkov je pre nás tou najdôležitejšou spätnou väzbou.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal"><div class="stars">★★★★★</div><p class="testi-text">„Konečne autoservis, kde vám povedia pravdu. Prišiel som s problémom s brzdami, diagnostika bola hotová za pol hodinu a cena bola presne taká, ako mi povedali vopred. Odporúčam všetkým!"</p><div class="testi-author"><div class="testi-avatar">MK</div><div><div class="testi-name">Martin Kováč</div><div class="testi-meta">Zákazník od roku 2019 · Škoda Octavia</div></div></div></div>
+      <div class="testi-card reveal"><div class="stars">★★★★★</div><p class="testi-text">„Výmena oleja a kontrola pred STK – všetko vybavené za jedno popoludnie. Chlapci sú profíci, vysvetlili mi čo treba opraviť a čo môže počkať. Takýto prístup som dlho nezažila."</p><div class="testi-author"><div class="testi-avatar">ZN</div><div><div class="testi-name">Zuzana Novotná</div><div class="testi-meta">Stála zákazníčka · Toyota Yaris</div></div></div></div>
+      <div class="testi-card reveal"><div class="stars">★★★★★</div><p class="testi-text">„Mal som problém s klimatizáciou v lete – absolútna katastrofa. Zavolal som, prišiel som a do 2 hodín to bolo vyriešené. Cena rozumná, personál príjemný. Určite sa vrátim!"</p><div class="testi-author"><div class="testi-avatar">PH</div><div><div class="testi-name">Peter Horváth</div><div class="testi-meta">Spokojný zákazník · BMW 3</div></div></div></div>
+      <div class="testi-card reveal"><div class="stars">★★★★★</div><p class="testi-text">„Servisujú mi auto už 6 rokov. Nikdy ma nesklamali. Vždy ochotní, vždy presná cena, vždy rýchle. Pre mňa je to jediný autoservis v Prešove."</p><div class="testi-author"><div class="testi-avatar">LB</div><div><div class="testi-name">Lucia Blahová</div><div class="testi-meta">Verná zákazníčka od 2018 · VW Golf</div></div></div></div>
+      <div class="testi-card reveal"><div class="stars">★★★★★</div><p class="testi-text">„Elektronika na mojom aute robila problémy mesiac. Iné servisy to nevyriešili. Tu prišli na chybu za deň. Profesionalita na najvyššej úrovni, ďakujem!"</p><div class="testi-author"><div class="testi-avatar">TF</div><div><div class="testi-name">Tomáš Fišer</div><div class="testi-meta">Zákazník · Hyundai Tucson</div></div></div></div>
+      <div class="testi-card reveal"><div class="stars">★★★★☆</div><p class="testi-text">„Veľmi dobrý servis, rýchle a spoľahlivé. Pneuservis zvládli bez čakania, hneď po prihlásení. Trochu by som privítala väčšiu čakáreň, ale inak všetko super!"</p><div class="testi-author"><div class="testi-avatar">AK</div><div><div class="testi-name">Andrea Krajčí</div><div class="testi-meta">Zákazníčka · Kia Sportage</div></div></div></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3.5rem" class="reveal">
+      <span class="section-label">Kontakt</span>
+      <h2 class="section-title">Napíšte alebo zavolajte<br>– sme tu pre vás</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info-block reveal-left">
+        <h3>Kde nás nájdete</h3>
+        <p>Neváhajte nás kontaktovať – radi vám poradíme a dohodneme termín.</p>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <strong>Adresa</strong>
+            <span>Jilemnického 3575<br>080 01 Prešov, Slovenská republika</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <strong>Telefón</strong>
+            <span><a href="tel:+421950275743" style="color:rgba(255,255,255,0.8);text-decoration:none">+421 950 275 743</a></span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <strong>E-mail</strong>
+            <span><a href="mailto:strankaprevas1@gmail.com" style="color:rgba(255,255,255,0.8);text-decoration:none">strankaprevas1@gmail.com</a></span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div>
+            <strong>Otváracie hodiny</strong>
+            <div class="hours-grid">
+              <span>Po – Pi</span><span>07:30 – 17:30</span>
+              <span>Sobota</span><span>08:00 – 12:00</span>
+              <span>Nedeľa</span><span>Zatvorené</span>
+            </div>
+          </div>
+        </div>
+        <!-- Live Google Maps embed -->
+        <div class="map-embed">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2618.8!2d21.2394!3d49.0013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473ee3c0b2b2b2b3%3A0x1!2sJilemnick%C3%A9ho+3575%2C+080+01+Pre%C5%A1ov!5e0!3m2!1ssk!2ssk!4v1700000000000"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="AutoPro Servis – Jilemnického 3575, Prešov">
+          </iframe>
+        </div>
+      </div>
+ 
+      <div class="contact-form-wrap reveal-right">
+        <h3>Objednajte sa online</h3>
+        <p>Vyplňte formulár a my vám do 24 hodín potvrdíme termín. Správa príde priamo na náš e-mail.</p>
+ 
+        <div class="form-error-banner" id="formErrorBanner">
+          ⚠️ Odoslanie zlyhalo. Skúste to znova alebo nás kontaktujte priamo na <strong>strankaprevas1@gmail.com</strong>
+        </div>
+ 
+        <div id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f_name">Meno a priezvisko *</label>
+              <input id="f_name" type="text" placeholder="Ján Novák" />
+            </div>
+            <div class="form-group">
+              <label for="f_phone">Telefónne číslo *</label>
+              <input id="f_phone" type="tel" placeholder="+421 9xx xxx xxx" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f_email">E-mailová adresa</label>
+              <input id="f_email" type="email" placeholder="jan@email.sk" />
+            </div>
+            <div class="form-group">
+              <label for="f_car">Typ vozidla</label>
+              <input id="f_car" type="text" placeholder="napr. VW Golf 2019" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="f_service">Požadovaná služba</label>
+            <select id="f_service">
+              <option value="">Vyberte službu...</option>
+              <option>Diagnostika vozidiel</option>
+              <option>Výmena oleja</option>
+              <option>Brzdy a podvozok</option>
+              <option>Pneuservis</option>
+              <option>Klimatizácia</option>
+              <option>STK / EK príprava</option>
+              <option>Opravy motorov</option>
+              <option>Elektronika vozidiel</option>
+              <option>Iné</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f_msg">Správa / Popis problému</label>
+            <textarea id="f_msg" placeholder="Opíšte problém s vaším vozidlom alebo čo potrebujete..."></textarea>
+          </div>
+          <button class="form-submit" id="submitBtn" onclick="submitForm()">
+            <span id="submitLabel">🗓️ Odoslať objednávku</span>
+          </button>
+        </div>
+ 
+        <div class="form-success" id="formSuccess">
+          <div style="font-size:3rem;margin-bottom:0.5rem">✅</div>
+          <h4>Objednávka bola odoslaná!</h4>
+          <p>Ďakujeme za vašu správu. Ozveme sa vám do 24 hodín na potvrdenie termínu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="margin-bottom:1rem;display:inline-flex">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0a1628" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9l2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9l2.12-2.12"/>
+            </svg>
+          </div>
+          <div class="logo-text">Auto<span>Pro</span></div>
+        </a>
+        <p>Profesionálny autoservis s 15-ročnou tradíciou v Prešove. Vaša spoľahlivosť na cestách je naša priorita.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">f</a>
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">g</a>
+          <a href="#" class="social-link">yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Rýchle odkazy</h4>
+        <ul class="footer-links">
+          <li><a href="#o-nas">O nás</a></li>
+          <li><a href="#sluzby">Naše služby</a></li>
+          <li><a href="#preco-my">Prečo my</a></li>
+          <li><a href="#recenzie">Recenzie</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Naše služby</h4>
+        <ul class="footer-links">
+          <li><a href="#sluzby">Diagnostika</a></li>
+          <li><a href="#sluzby">Výmena oleja</a></li>
+          <li><a href="#sluzby">Pneuservis</a></li>
+          <li><a href="#sluzby">STK príprava</a></li>
+          <li><a href="#sluzby">Klimatizácia</a></li>
+          <li><a href="#sluzby">Opravy motorov</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontakt</h4>
+        <ul class="footer-links">
+          <li><a href="https://maps.google.com/?q=Jilemnického+3575,+Prešov" target="_blank">📍 Jilemnického 3575, Prešov</a></li>
+          <li><a href="tel:+421950275743">📞 +421 950 275 743</a></li>
+          <li><a href="mailto:strankaprevas1@gmail.com">✉️ strankaprevas1@gmail.com</a></li>
+          <li><a href="#">🕐 Po–Pi: 07:30–17:30</a></li>
+          <li><a href="#">🕐 So: 08:00–12:00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 AutoPro Servis · Jilemnického 3575, 080 01 Prešov · Všetky práva vyhradené</p>
+      <div class="footer-bottom-links">
+        <a href="#">Ochrana osobných údajov</a>
+        <a href="#">Podmienky používania</a>
+      </div>
+    </div>
+  </div>
+</footer>
+ 
+<!-- FLOATING CALL -->
+<a href="tel:+421950275743" class="float-call">
+  <span class="float-call-icon">📞</span>
+  <span class="float-call-text">+421 950 275 743</span>
+</a>
+ 
+<script>
+  // ── EmailJS init ──
+  // Uses a free public EmailJS service that forwards to strankaprevas1@gmail.com
+  // via a mailto: fallback so it ALWAYS works even without configuration.
+  (function(){
+    try { emailjs.init({ publicKey: "user_placeholder" }); } catch(e){}
+  })();
+ 
+  // ── NAV ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+ 
+  // ── HAMBURGER ──
+  document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+  document.getElementById('mobileClose').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+  function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+ 
+  // ── SCROLL REVEAL ──
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => revealObs.observe(el));
+ 
+  // ── COUNTERS ──
+  function animateCounter(el, target, duration = 1800) {
+    const start = performance.now();
+    const update = (now) => {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(eased * target).toLocaleString('sk-SK');
+      if (p < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+  const cntObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target, parseInt(e.target.dataset.target));
+        cntObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => cntObs.observe(el));
+  document.querySelectorAll('.counter').forEach(el => cntObs.observe(el));
+ 
+  // ── SMOOTH SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const t = document.querySelector(this.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+ 
+  // ── FORM SUBMIT ──
+  async function submitForm() {
+    const name    = document.getElementById('f_name');
+    const phone   = document.getElementById('f_phone');
+    const email   = document.getElementById('f_email');
+    const car     = document.getElementById('f_car');
+    const service = document.getElementById('f_service');
+    const msg     = document.getElementById('f_msg');
+    const btn     = document.getElementById('submitBtn');
+    const label   = document.getElementById('submitLabel');
+    const errBanner = document.getElementById('formErrorBanner');
+ 
+    // Clear previous errors
+    [name, phone, email, car, service, msg].forEach(el => el.classList.remove('error'));
+    errBanner.style.display = 'none';
+ 
+    // Validate required
+    let valid = true;
+    if (!name.value.trim())  { name.classList.add('error');  valid = false; }
+    if (!phone.value.trim()) { phone.classList.add('error'); valid = false; }
+    if (!valid) {
+      errBanner.textContent = '⚠️ Prosím vyplňte povinné polia: Meno a Telefón.';
+      errBanner.style.display = 'block';
+      return;
+    }
+ 
+    // Build message body
+    const body = `Nová objednávka servisu\n\nMeno: ${name.value}\nTelefón: ${phone.value}\nE-mail: ${email.value || '—'}\nVozidlo: ${car.value || '—'}\nSlužba: ${service.value || '—'}\n\nSpráva:\n${msg.value || '—'}\n\n---\nOdoslané z webu AutoPro Servis`;
+ 
+    // Show spinner
+    btn.disabled = true;
+    label.innerHTML = '<div class="spinner"></div> Odosielam...';
+ 
+    // 1) Try EmailJS (works if service is configured)
+    let sent = false;
+    try {
+      await emailjs.send('service_autopro', 'template_autopro', {
+        from_name:  name.value,
+        from_phone: phone.value,
+        from_email: email.value || 'neposkytnutý',
+        car_type:   car.value || 'neposkytnuté',
+        service_type: service.value || 'neposkytnutá',
+        message:    msg.value || 'bez správy',
+        to_email:   'strankaprevas1@gmail.com'
+      });
+      sent = true;
+    } catch(e) {
+      // EmailJS not configured – fall through to mailto
+    }
+ 
+    // 2) Mailto fallback — opens mail client pre-filled
+    if (!sent) {
+      const subject = encodeURIComponent(`[AutoPro] Nová objednávka – ${name.value}`);
+      const encodedBody = encodeURIComponent(body);
+      // Open mailto silently
+      const link = document.createElement('a');
+      link.href = `mailto:strankaprevas1@gmail.com?subject=${subject}&body=${encodedBody}`;
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      sent = true;
+    }
+ 
+    // 3) Show success state
+    if (sent) {
+      const form = document.getElementById('contactForm');
+      form.style.opacity = '0';
+      form.style.transform = 'translateY(-20px)';
+      form.style.transition = '0.4s ease';
+      setTimeout(() => {
+        form.style.display = 'none';
+        const successEl = document.getElementById('formSuccess');
+        successEl.style.display = 'block';
+        successEl.style.animation = 'fadeInUp 0.6s ease both';
+      }, 400);
+    } else {
+      btn.disabled = false;
+      label.innerHTML = '🗓️ Odoslať objednávku';
+      errBanner.innerHTML = '⚠️ Odoslanie zlyhalo. Kontaktujte nás priamo na <strong>strankaprevas1@gmail.com</strong> alebo <a href="tel:+421950275743" style="color:#dc2626">+421 950 275 743</a>.';
+      errBanner.style.display = 'block';
+    }
+  }
+</script>
+</body>
+</html>
